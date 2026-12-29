@@ -1,0 +1,468 @@
+{
+  "restaurante": "Toubrasa Restaurante",
+  "slogan": "Sabor, qualidade e comida quentinha todos os dias!",
+  "whatsapp": "556599223473",
+  "categorias": [
+    {
+      "nome": "Marmitex N7",
+      "itens": [
+        {
+          "id": "n7",
+          "nome": "Marmitex N7",
+          "descricao": "Marmitex tamanho N7. Consulte a mistura do dia pelo WhatsApp.",
+          "preco": 18
+        }
+      ]
+    },
+    {
+      "nome": "Marmitex N8",
+      "itens": [
+        {
+          "id": "n8-1",
+          "nome": "Carne com mandioca",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-2",
+          "nome": "Carne de panela",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-3",
+          "nome": "Bife de panela",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-4",
+          "nome": "Bife acebolado",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-5",
+          "nome": "Bife rolê",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-6",
+          "nome": "Filé empanado",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-7",
+          "nome": "Frango assado",
+          "descricao": "Marmitex N8",
+          "preco": 25
+        },
+        {
+          "id": "n8-8",
+          "nome": "Panqueca de carne",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-9",
+          "nome": "Panqueca de frango",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-10",
+          "nome": "Carne moída com batata",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-11",
+          "nome": "Linguiça frita",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-12",
+          "nome": "Bisteca de porco",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-13",
+          "nome": "Carne de porco",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-14",
+          "nome": "Frango frito",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-15",
+          "nome": "Frango com batata",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-16",
+          "nome": "Frango ao molho",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-17",
+          "nome": "Almôndegas fritas",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-18",
+          "nome": "Almôndegas ao molho",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-19",
+          "nome": "Macarrão à bolonhesa",
+          "descricao": "Marmitex N8",
+          "preco": 23
+        },
+        {
+          "id": "n8-20",
+          "nome": "Strogonoff de carne",
+          "descricao": "Marmitex N8",
+          "preco": 28
+        },
+        {
+          "id": "n8-21",
+          "nome": "Strogonoff de frango",
+          "descricao": "Marmitex N8",
+          "preco": 28
+        },
+        {
+          "id": "n8-22",
+          "nome": "Churrasco",
+          "descricao": "Marmitex N8",
+          "preco": 28
+        }
+      ]
+    },
+    {
+      "nome": "Marmitex N9",
+      "itens": [
+        {
+          "id": "n9-1",
+          "nome": "Carne com mandioca",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-2",
+          "nome": "Carne de panela",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-3",
+          "nome": "Bife de panela",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-4",
+          "nome": "Bife acebolado",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-5",
+          "nome": "Bife rolê",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-6",
+          "nome": "Filé empanado",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-7",
+          "nome": "Frango assado",
+          "descricao": "Marmitex N9",
+          "preco": 30
+        },
+        {
+          "id": "n9-8",
+          "nome": "Panqueca de carne",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-9",
+          "nome": "Panqueca de frango",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-10",
+          "nome": "Carne moída com batata",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-11",
+          "nome": "Linguiça frita",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-12",
+          "nome": "Bisteca de porco",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-13",
+          "nome": "Carne de porco",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-14",
+          "nome": "Frango frito",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-15",
+          "nome": "Frango com batata",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-16",
+          "nome": "Frango ao molho",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-17",
+          "nome": "Almôndegas fritas",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-18",
+          "nome": "Almôndegas ao molho",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-19",
+          "nome": "Macarrão à bolonhesa",
+          "descricao": "Marmitex N9",
+          "preco": 28
+        },
+        {
+          "id": "n9-20",
+          "nome": "Strogonoff de carne",
+          "descricao": "Marmitex N9",
+          "preco": 33
+        },
+        {
+          "id": "n9-21",
+          "nome": "Strogonoff de frango",
+          "descricao": "Marmitex N9",
+          "preco": 33
+        },
+        {
+          "id": "n9-22",
+          "nome": "Churrasco",
+          "descricao": "Marmitex N9",
+          "preco": 33
+        }
+      ]
+    },
+    {
+      "nome": "Marmitex N7 Extra",
+      "itens": [
+        {
+          "id": "extra-1",
+          "nome": "Carne com mandioca (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-2",
+          "nome": "Carne de panela (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-3",
+          "nome": "Bife de panela (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-4",
+          "nome": "Bife acebolado (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-5",
+          "nome": "Bife rolê (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-6",
+          "nome": "Filé empanado (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-7",
+          "nome": "Frango assado (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-8",
+          "nome": "Panqueca de carne (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-9",
+          "nome": "Panqueca de frango (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-10",
+          "nome": "Carne moída com batata (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-11",
+          "nome": "Linguiça frita (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-12",
+          "nome": "Bisteca de porco (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-13",
+          "nome": "Carne de porco (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-14",
+          "nome": "Frango frito (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-15",
+          "nome": "Frango com batata (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-16",
+          "nome": "Frango ao molho (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-17",
+          "nome": "Almôndegas fritas (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-18",
+          "nome": "Almôndegas ao molho (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-19",
+          "nome": "Macarrão à bolonhesa (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-20",
+          "nome": "Strogonoff de carne (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-21",
+          "nome": "Strogonoff de frango (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        },
+        {
+          "id": "extra-22",
+          "nome": "Churrasco (N7 Extra)",
+          "descricao": "Marmitex N7 Extra",
+          "preco": 30
+        }
+      ]
+    },
+    {
+      "nome": "Outras refeições",
+      "itens": [
+        {
+          "id": "self",
+          "nome": "Self-service",
+          "descricao": "",
+          "preco": 35
+        },
+        {
+          "id": "quilo",
+          "nome": "Quilo",
+          "descricao": "Preço por quilo",
+          "preco": 54.99
+        },
+        {
+          "id": "feito",
+          "nome": "Prato feito",
+          "descricao": "",
+          "preco": 30
+        },
+        {
+          "id": "peixe",
+          "nome": "Prato de peixe",
+          "descricao": "",
+          "preco": 35
+        },
+        {
+          "id": "parmegiana",
+          "nome": "Parmegiana",
+          "descricao": "",
+          "preco": 35
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": []
+    }
+  ]
+}

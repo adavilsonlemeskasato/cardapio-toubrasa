@@ -1,0 +1,10 @@
+TOUBRASA — CARDÁPIO E ACOMPANHAMENTO DE PEDIDOS
+
+O projeto completo está nesta pasta. Leia README.md para:
+- publicar no GitHub Pages;
+- configurar o número do WhatsApp;
+- registrar e acompanhar pedidos;
+- imprimir, avançar, cancelar e finalizar pedidos;
+- entender os limites de armazenamento local e envio pelo WhatsApp.
+
+Para testar no computador: python3 -m http.server 8000 e acesse http://localhost:8000.

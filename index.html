@@ -1,10 +1,234 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100806"><meta name="description" content="Peça marmitex e refeições do Toubrasa Restaurante."><title>Toubrasa Restaurante | Cardápio</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header class="top"><div class="head-wrap"><img src="logo.png" alt="Logo Toubrasa Restaurante" class="logo"><div><span class="eyebrow">FOGO, SABOR E TRADIÇÃO</span><h1>Toubrasa Restaurante</h1><p>Sabor, qualidade e comida quentinha todos os dias!</p><span class="hours"><i></i> Hoje: 10h40–14h00</span></div><button id="open-orders" class="header-orders">Acompanhar pedidos <span id="orders-count" class="count">0</span></button></div></header>
-<main class="layout" id="store-view"><section class="menu"><div class="intro"><div><span class="eyebrow red">CARDÁPIO</span><h2>Escolha seu prato</h2></div><label class="search">⌕ <input id="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"></label></div><nav id="categories" class="categories"></nav><div id="menu-list"><p>Carregando cardápio…</p></div></section><aside class="cart-panel"><div class="cart-title"><div><span class="eyebrow red">SEU PEDIDO</span><h2>Carrinho <span id="cart-count" class="count">0</span></h2></div><button id="clear-cart" class="text-btn">Limpar</button></div><div id="cart-items" class="cart-empty">Seu carrinho está vazio.<br><span>Adicione itens do cardápio para começar.</span></div><div class="cart-bottom"><div class="total-line"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div><p class="delivery-note">Na entrega, o atendente informa a taxa manualmente no checkout.</p><button id="checkout" class="primary full" disabled>Continuar pedido <span>→</span></button><small>O pedido é enviado ao WhatsApp para confirmação.</small></div></aside></main>
-<section id="orders-view" class="orders-view hidden"><div class="orders-head"><div><span class="eyebrow red">PAINEL DE PEDIDOS</span><h2>Acompanhar pedidos</h2><p>Pedidos salvos neste navegador.</p></div><div class="orders-head-actions"><button id="clear-completed" class="danger-btn">Limpar entregues</button><button id="back-store" class="secondary">← Voltar ao cardápio</button></div></div><div id="orders-list"></div></section>
-<footer>TOUBRASA <span>•</span> Sabor de brasa, feito com carinho</footer>
-<dialog id="checkout-dialog"><form method="dialog" id="order-form"><button class="close" value="cancel" aria-label="Fechar">×</button><span class="eyebrow red">QUASE LÁ</span><h2>Finalizar pedido</h2><label>Seu nome<input id="customer-name" required placeholder="Nome completo"></label><label>Tipo de pedido<select id="order-type"><option value="retirada">Retirada no balcão</option><option value="entrega">Entrega</option></select></label><div id="address-wrap" class="hidden"><label>Endereço completo de entrega<input id="customer-address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label><label>Distância calculada pelo atendente (km)<input id="route-distance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Opcional"></label><label>Taxa de entrega (preenchida pelo atendente)<input id="attendant-fee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Digite o valor em R$"></label><small class="fee-help">O atendente calcula a distância fora do site e informa a taxa. O valor será somado ao pedido.</small></div><label>Pagamento<select id="payment"><option>PIX</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></label><label id="change-wrap" class="hidden">Troco para quanto?<input id="change" type="number" min="0" step="0.01" placeholder="R$"></label><label>Observações<textarea id="notes" rows="2" placeholder="Alguma observação? (opcional)"></textarea></label><div class="total-line"><span>Subtotal</span><strong id="dialog-subtotal">R$ 0,00</strong></div><div id="delivery-line" class="total-line hidden"><span>Taxa de entrega</span><strong id="delivery-fee">—</strong></div><div class="total-line dialog-total"><span>Total</span><strong id="dialog-total">R$ 0,00</strong></div><p class="notice">O pedido será salvo neste navegador. O WhatsApp abrirá em outra aba com a mensagem pronta; confira e toque em Enviar.</p><button id="send-order" class="primary full" type="submit">Registrar pedido e abrir WhatsApp</button></form></dialog>
-<dialog id="edit-dialog"><form id="edit-form"><button type="button" class="close" id="close-edit" aria-label="Fechar">×</button><span class="eyebrow red">ATUALIZAR PEDIDO</span><h2>Editar pedido <span id="edit-order-number"></span></h2><label>Nome do cliente<input id="edit-name" required></label><label>Tipo de pedido<select id="edit-type"><option value="retirada">Retirada no balcão</option><option value="entrega">Entrega</option></select></label><div id="edit-delivery-fields" class="hidden"><label>Endereço<input id="edit-address"></label><label>Distância informada (km)<input id="edit-distance" type="number" min="0" step="0.1"></label><label>Taxa de entrega (R$)<input id="edit-fee" type="number" min="0" step="0.01"></label></div><label>Pagamento<select id="edit-payment"><option>PIX</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option></select></label><label>Observações<textarea id="edit-notes" rows="2"></textarea></label><h3 class="edit-items-title">Itens do pedido</h3><div id="edit-items"></div><div class="add-edit-item"><select id="edit-add-product" aria-label="Produto para adicionar"></select><button type="button" id="add-edit-product" class="secondary">Adicionar item</button></div><div class="total-line dialog-total"><span>Novo total</span><strong id="edit-total">R$ 0,00</strong></div><button type="submit" class="primary full">Salvar alterações</button></form></dialog>
-<div id="print-area"></div><script src="app.js"></script></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#100806" />
+    <meta
+      name="description"
+      content="Peça marmitex e refeições do Toubrasa Restaurante."
+    />
+    <title>Toubrasa Restaurante | Cardápio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="head-wrap">
+        <img src="logo.png" alt="Logo Toubrasa Restaurante" class="logo" />
+        <div>
+          <span class="eyebrow">FOGO, SABOR E TRADIÇÃO</span>
+          <h1>Toubrasa Restaurante</h1>
+          <p>Sabor, qualidade e comida quentinha todos os dias!</p>
+          <span class="hours"><i></i> Hoje: 10h40–14h00</span>
+        </div>
+        <button id="open-orders" class="header-orders">
+          Acompanhar pedidos <span id="orders-count" class="count">0</span>
+        </button>
+      </div>
+    </header>
+    <main class="layout" id="store-view">
+      <section class="menu">
+        <div class="intro">
+          <div>
+            <span class="eyebrow red">CARDÁPIO</span>
+            <h2>Escolha seu prato</h2>
+          </div>
+          <label class="search"
+            >⌕
+            <input
+              id="search"
+              placeholder="Buscar no cardápio"
+              aria-label="Buscar no cardápio"
+          /></label>
+        </div>
+        <nav id="categories" class="categories"></nav>
+        <div id="menu-list"><p>Carregando cardápio…</p></div>
+      </section>
+      <aside class="cart-panel">
+        <div class="cart-title">
+          <div>
+            <span class="eyebrow red">SEU PEDIDO</span>
+            <h2>Carrinho <span id="cart-count" class="count">0</span></h2>
+          </div>
+          <button id="clear-cart" class="text-btn">Limpar</button>
+        </div>
+        <div id="cart-items" class="cart-empty">
+          Seu carrinho está vazio.<br /><span
+            >Adicione itens do cardápio para começar.</span
+          >
+        </div>
+        <div class="cart-bottom">
+          <div class="total-line">
+            <span>Subtotal</span><strong id="subtotal">R$ 0,00</strong>
+          </div>
+          <p class="delivery-note">
+            Na entrega, o atendente informa a taxa manualmente no checkout.
+          </p>
+          <button id="checkout" class="primary full" disabled>
+            Continuar pedido <span>→</span></button
+          ><small
+            >O pedido é registrado neste navegador para acompanhamento e
+            impressão.</small
+          >
+        </div>
+      </aside>
+    </main>
+    <section id="orders-view" class="orders-view hidden">
+      <div class="orders-head">
+        <div>
+          <span class="eyebrow red">PAINEL DE PEDIDOS</span>
+          <h2>Acompanhar pedidos</h2>
+          <p>Pedidos salvos neste navegador.</p>
+        </div>
+        <div class="orders-head-actions">
+          <button id="clear-completed" class="danger-btn">
+            Limpar entregues</button
+          ><button id="back-store" class="secondary">
+            ← Voltar ao cardápio
+          </button>
+        </div>
+      </div>
+      <div id="orders-list"></div>
+    </section>
+    <footer>TOUBRASA <span>•</span> Sabor de brasa, feito com carinho</footer>
+    <dialog id="checkout-dialog">
+      <form method="dialog" id="order-form">
+        <button class="close" value="cancel" aria-label="Fechar">×</button
+        ><span class="eyebrow red">QUASE LÁ</span>
+        <h2>Finalizar pedido</h2>
+        <label
+          >Seu nome<input
+            id="customer-name"
+            required
+            placeholder="Nome completo" /></label
+        ><label
+          >Tipo de pedido<select id="order-type">
+            <option value="retirada">Retirada no balcão</option>
+            <option value="entrega">Entrega</option>
+          </select></label
+        >
+        <div id="address-wrap" class="hidden">
+          <label
+            >Endereço completo de entrega<input
+              id="customer-address"
+              autocomplete="street-address"
+              placeholder="Rua, número, bairro, cidade" /></label
+          ><label
+            >Distância calculada pelo atendente (km)<input
+              id="route-distance"
+              type="number"
+              min="0"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="Opcional" /></label
+          ><label
+            >Taxa de entrega (preenchida pelo atendente)<input
+              id="attendant-fee"
+              type="number"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="Digite o valor em R$" /></label
+          ><small class="fee-help"
+            >O atendente calcula a distância fora do site e informa a taxa. O
+            valor será somado ao pedido.</small
+          >
+        </div>
+        <label
+          >Pagamento<select id="payment">
+            <option>PIX</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Dinheiro</option>
+          </select></label
+        ><label id="change-wrap" class="hidden"
+          >Troco para quanto?<input
+            id="change"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="R$" /></label
+        ><label
+          >Observações<textarea
+            id="notes"
+            rows="2"
+            placeholder="Alguma observação? (opcional)"
+          ></textarea>
+        </label>
+        <div class="total-line">
+          <span>Subtotal</span><strong id="dialog-subtotal">R$ 0,00</strong>
+        </div>
+        <div id="delivery-line" class="total-line hidden">
+          <span>Taxa de entrega</span><strong id="delivery-fee">—</strong>
+        </div>
+        <div class="total-line dialog-total">
+          <span>Total</span><strong id="dialog-total">R$ 0,00</strong>
+        </div>
+        <p class="notice">
+          O pedido será salvo neste navegador para acompanhamento e impressão.
+        </p>
+        <button id="send-order" class="primary full" type="submit">
+          Registrar pedido
+        </button>
+      </form>
+    </dialog>
+    <dialog id="edit-dialog">
+      <form id="edit-form">
+        <button type="button" class="close" id="close-edit" aria-label="Fechar">
+          ×</button
+        ><span class="eyebrow red">ATUALIZAR PEDIDO</span>
+        <h2>Editar pedido <span id="edit-order-number"></span></h2>
+        <label>Nome do cliente<input id="edit-name" required /></label
+        ><label
+          >Tipo de pedido<select id="edit-type">
+            <option value="retirada">Retirada no balcão</option>
+            <option value="entrega">Entrega</option>
+          </select></label
+        >
+        <div id="edit-delivery-fields" class="hidden">
+          <label>Endereço<input id="edit-address" /></label
+          ><label
+            >Distância informada (km)<input
+              id="edit-distance"
+              type="number"
+              min="0"
+              step="0.1" /></label
+          ><label
+            >Taxa de entrega (R$)<input
+              id="edit-fee"
+              type="number"
+              min="0"
+              step="0.01"
+          /></label>
+        </div>
+        <label
+          >Pagamento<select id="edit-payment">
+            <option>PIX</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Dinheiro</option>
+          </select></label
+        ><label
+          >Observações<textarea id="edit-notes" rows="2"></textarea>
+        </label>
+        <h3 class="edit-items-title">Itens do pedido</h3>
+        <div id="edit-items"></div>
+        <div class="add-edit-item">
+          <select
+            id="edit-add-product"
+            aria-label="Produto para adicionar"
+          ></select
+          ><button type="button" id="add-edit-product" class="secondary">
+            Adicionar item
+          </button>
+        </div>
+        <div class="total-line dialog-total">
+          <span>Novo total</span><strong id="edit-total">R$ 0,00</strong>
+        </div>
+        <button type="submit" class="primary full">Salvar alterações</button>
+      </form>
+    </dialog>
+    <div id="print-area"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

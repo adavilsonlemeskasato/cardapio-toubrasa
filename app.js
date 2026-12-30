@@ -111,11 +111,27 @@ function updateTotals() {
   const delivery = $("#order-type").value === "entrega",
     raw = $("#attendant-fee").value,
     fee =
-      delivery && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : 0;
+      delivery && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : 0,
+    totalValue = subtotal() + fee;
+
   $("#dialog-subtotal").textContent = fmt(subtotal());
-  $("#dialog-total").textContent = fmt(subtotal() + fee);
+  $("#dialog-total").textContent = fmt(totalValue);
   $("#delivery-fee").textContent =
     delivery && raw !== "" ? fmt(fee) : "Aguardando atendente";
+
+  // Cálculo automático do troco
+  const isCash = $("#payment").value === "Dinheiro";
+  const paidRaw = $("#change").value;
+  const paid =
+    paidRaw !== "" && Number.isFinite(Number(paidRaw)) ? Number(paidRaw) : 0;
+  const showReturn = isCash && paidRaw !== "";
+
+  $("#change-return-line").classList.toggle("hidden", !showReturn);
+  if (showReturn) {
+    const diff = paid - totalValue;
+    $("#change-return").textContent =
+      diff >= 0 ? fmt(diff) : `Faltam ${fmt(Math.abs(diff))}`;
+  }
 }
 function persistOrders() {
   localStorage.setItem("toubrasa-orders", JSON.stringify(orders));
@@ -183,7 +199,7 @@ function printOrder(id) {
   const o = orders.find((x) => String(x.id) === String(id));
   if (!o) return;
   $("#print-area").innerHTML =
-    `<div class="print-receipt"><h2>${esc(menu.restaurante)}</h2><p>Pedido ${esc(o.number)}<br>${new Date(o.createdAt).toLocaleString("pt-BR")}</p><hr><p><b>Cliente:</b> ${esc(o.name)}<br><b>Tipo:</b> ${o.type === "entrega" ? "Entrega" : "Retirada"}<br>${o.type === "entrega" ? `<b>Endereço:</b> ${esc(o.address)}<br>` : ""}<b>Pagamento:</b> ${esc(o.payment)}</p><hr><ul>${o.items.map((i) => `<li>${i.q}x ${esc(i.name)} — ${fmt(i.price * i.q)}</li>`).join("")}</ul>${o.notes ? `<p><b>Obs:</b> ${esc(o.notes)}</p>` : ""}<hr><p>Subtotal: ${fmt(o.subtotal)}<br>${o.type === "entrega" ? `Taxa entrega: ${fmt(o.fee)}<br>` : ""}<b>TOTAL: ${fmt(o.total)}</b></p><p>Status: ${esc(o.status)}</p></div>`;
+    `<div class="print-receipt"><h2>${esc(menu.restaurante)}</h2><p>Pedido ${esc(o.number)}<br>${new Date(o.createdAt).toLocaleString("pt-BR")}</p><hr><p><b>Cliente: ${o.payment === "Dinheiro" && o.change ? `<br><b>Troco para:</b> ${fmt(o.change)} (Levar ${fmt(Math.max(0, Number(o.change) - o.total))})` : ""}</b> ${esc(o.name)}<br><b>Tipo:</b> ${o.type === "entrega" ? "Entrega" : "Retirada"}<br>${o.type === "entrega" ? `<b>Endereço:</b> ${esc(o.address)}<br>` : ""}<b>Pagamento:</b> ${esc(o.payment)}</p><hr><ul>${o.items.map((i) => `<li>${i.q}x ${esc(i.name)} — ${fmt(i.price * i.q)}</li>`).join("")}</ul>${o.notes ? `<p><b>Obs:</b> ${esc(o.notes)}</p>` : ""}<hr><p>Subtotal: ${fmt(o.subtotal)}<br>${o.type === "entrega" ? `Taxa entrega: ${fmt(o.fee)}<br>` : ""}<b>TOTAL: ${fmt(o.total)}</b></p><p>Status: ${esc(o.status)}</p></div>`;
   window.print();
 }
 let editingOrderId = null,
@@ -366,11 +382,13 @@ $("#order-type").onchange = () => {
   updateTotals();
 };
 $("#attendant-fee").addEventListener("input", updateTotals);
-$("#payment").onchange = () =>
-  $("#change-wrap").classList.toggle(
-    "hidden",
-    $("#payment").value !== "Dinheiro",
-  );
+$("#payment").onchange = () => {
+  const isCash = $("#payment").value === "Dinheiro";
+  $("#change-wrap").classList.toggle("hidden", !isCash);
+  if (!isCash) $("#change").value = "";
+  updateTotals();
+};
+$("#change").addEventListener("input", updateTotals);
 $("#order-form").addEventListener("submit", (e) => {
   e.preventDefault();
   if (!$("#order-form").reportValidity()) return;

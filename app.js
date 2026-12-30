@@ -199,7 +199,7 @@ function printOrder(id) {
   const o = orders.find((x) => String(x.id) === String(id));
   if (!o) return;
   $("#print-area").innerHTML =
-    `<div class="print-receipt"><h2>${esc(menu.restaurante)}</h2><p>Pedido ${esc(o.number)}<br>${new Date(o.createdAt).toLocaleString("pt-BR")}</p><hr><p><b>Cliente: ${o.payment === "Dinheiro" && o.change ? `<br><b>Troco para:</b> ${fmt(o.change)} (Levar ${fmt(Math.max(0, Number(o.change) - o.total))})` : ""}</b> ${esc(o.name)}<br><b>Tipo:</b> ${o.type === "entrega" ? "Entrega" : "Retirada"}<br>${o.type === "entrega" ? `<b>Endereço:</b> ${esc(o.address)}<br>` : ""}<b>Pagamento:</b> ${esc(o.payment)}</p><hr><ul>${o.items.map((i) => `<li>${i.q}x ${esc(i.name)} — ${fmt(i.price * i.q)}</li>`).join("")}</ul>${o.notes ? `<p><b>Obs:</b> ${esc(o.notes)}</p>` : ""}<hr><p>Subtotal: ${fmt(o.subtotal)}<br>${o.type === "entrega" ? `Taxa entrega: ${fmt(o.fee)}<br>` : ""}<b>TOTAL: ${fmt(o.total)}</b></p><p>Status: ${esc(o.status)}</p></div>`;
+    `<div class="print-receipt"><h2>${esc(menu.restaurante)}</h2><p>Pedido ${esc(o.number)}<br>${new Date(o.createdAt).toLocaleString("pt-BR")}</p><hr><p><b>Cliente:</b> ${esc(o.name)}<br><b>Tipo:</b> ${o.type === "entrega" ? "Entrega" : "Retirada"}<br>${o.type === "entrega" ? `<b>Endereço:</b> ${esc(o.address)}<br>` : ""}<b>Pagamento:</b> ${esc(o.payment)}${o.payment === "Dinheiro" && o.change ? `<br><b>Troco para:</b> ${fmt(o.change)} (Levar ${fmt(Math.max(0, Number(o.change) - o.total))})` : ""}</p><hr><ul>${o.items.map((i) => `<li>${i.q}x ${esc(i.name)} — ${fmt(i.price * i.q)}</li>`).join("")}</ul>${o.notes ? `<p><b>Obs:</b> ${esc(o.notes)}</p>` : ""}<hr><p>Subtotal: ${fmt(o.subtotal)}<br>${o.type === "entrega" ? `Taxa entrega: ${fmt(o.fee)}<br>` : ""}<b>TOTAL: ${fmt(o.total)}</b></p><p>Status: ${esc(o.status)}</p></div>`;
   window.print();
 }
 let editingOrderId = null,
@@ -455,6 +455,7 @@ $("#order-form").addEventListener("submit", (e) => {
   $("#attendant-fee").required = false;
   dialog.close();
   renderOrders();
+  printOrder(o.id);
 });
 $("#open-orders").onclick = openOrders;
 $("#back-store").onclick = openStore;
